@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ricardo Charles's Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js"></script>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./images/favicon-placeholder.ico"
+    />
+  </head>
+  <body>
+    <div class="banner">
+      <nav>
+        <h2>Ricardo Charles</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="banner2">
+      <img
+        src="images/BESTBanner.png"
+        alt="Banner Image of B.E.S.T Ufund Website"
+      />
+      <div id="overlay2"></div>
+    </div>
+    <a id="back" href="index.html#projects">Back</a>
+    <div class="body-main">
+      <div id="main">
+        <h2>B.E.S.T Invasive Species Ufund</h2>
+        <hr />
+        <h3>Meet the Team:</h3>
+        <p>
+          We chose to operate under the team name Flora & Fauna Friends. As a
+          5-person software engineering team in our SWEN-261 class at RIT, we
+          had to make a useful UFund using a working Springboot API and Angular.
+          So we decided to make B.E.S.T. (Balancing Ecosystems, Saving
+          Territories)! The project was structured with the Agile Scrum
+          framework (
+          <a href="https://www.atlassian.com/agile/scrum"
+            >https://www.atlassian.com/agile/scrum</a
+          >
+          ). To keep development predictable, transparent, and aligned with
+          SWEN-261 processes, we organized work into four iterative sprints
+          managed via Trello and communicated through Slack workspaces with
+          virtual standups. We also established a team contract outlining clear
+          expectations. Like immediate communication on issues, message
+          acknowledgments, weekly work summaries, professional conflict
+          resolution, and advance notice for absences. If anyone broke the
+          contract they had to attend the next class in a clown outfit.<br /><br />
+          To ensure accountability and leverage each member's strengths across
+          the term, we assigned roles.<img
+            class="mainImg2"
+            src="./images/domain-model.png"
+            alt="Image of Domain Model"
+          />
+          Our <strong> Team Coordinator </strong> organized regular team
+          meetings in the SE team rooms (Thursdays 10:45 AM to 12 PM and Fridays
+          1 PM to 2 PM), generated to-do lists, and ensured user stories were
+          split evenly during Scrum planning sessions. She was the one driving
+          force that kept us strictly on track. I was the
+          <strong>Configuration Coordinator</strong>. I set up the version
+          control by setting up the GitLab repository, distributing tokens to
+          the team, and ensuring every team member successfully cloned and ran
+          the local development environment. Our
+          <strong>Design Coordinator</strong> directed the overall Design
+          Document and ensured that UI assets, styling, and CSS implementation
+          remained uniform and visually consistent across all application views.
+          Our <strong>Requirements Coordinator</strong> managed the Product
+          Backlog on Trello, auditing user stories to guarantee that every
+          sprint requirement was thoroughly captured, necessary, and correctly
+          prioritized. Finally, we have our<strong>
+            Quality Assurance & Testing Coordinator</strong
+          >. He focused heavily during Sprints 2 and 3 on rigorous testing,
+          verifying that every commit and completed user story strictly
+          satisfied its defined acceptance criteria and definition of done.
+        </p>
+        <h3>Sprint 1:</h3>
+        <p>
+          <img
+            class="mainImg"
+            src="./images/architecture-tiers-and-layers.png"
+            alt="Image of Angular SPA Architecture"
+          />During Sprint 1, our main focus was fully understanding the
+          multi-tiered architecture required by SWEN-261. This broke down our
+          system into a Presentation tier (Angular SPA), an Application tier
+          (Spring Boot backend structured into API, Business, and Persistence
+          layers), and a Data tier. Following the course's
+          <code>heroes-api</code> architectural pattern, our Requirements
+          Coordinator guided us to build out core CRUD REST endpoints utilizing
+          controllers, services, repositories, and entities, initially storing
+          and persisting data locally via a JSON file repository rather than
+          jumping straight to SQL. We set up our GitLab repository with proper
+          feature branching, managed task workflows via Trello, and established
+          our initial design documentation. However, our first sprint review
+          taught us a big lesson during our live demo for our Product Owner. Our
+          instructor, who was dressed up as the traveler and entrepreneur "Mr.
+          Thropist." could only dock points because instead of demonstrating the
+          running application output and focusing on user value, we awkwardly
+          walked him through raw code and unit tests. We learned quickly that
+          non-technical stakeholders care entirely about the working product and
+          business value, not backend syntax or nerdy code explanations.
+        </p>
+        <img
+          class="mainImg2"
+          src="./images/accountSignUp.png"
+          alt="Image of Account Sign Up"
+        />
+        <h3>Sprint 2:</h3>
+        <p>
+          During Sprint 2, we bridged our backend APIs by building a fully
+          functional frontend single-page application (SPA) using Angular, HTML,
+          CSS, and TypeScript. It was tough to learn how Angular works with all
+          its Angular component imports and routing, but we delivered the
+          complete Minimum Viable Product (MVP). This included role-based
+          authentication allowing Managers to create and edit needs in the
+          Cupboard, while Helpers could search the Cupboard, manage personal
+          funding baskets, and proceed to checkout. And applying the lessons of
+          our first review, our presentation to Mr. Thropist focused entirely on
+          a polished live demo of the user interface and user value rather than
+          backend code, successfully passing our sprint acceptance criteria.
+        </p>
+        <h3>Sprint 3:</h3>
+        <p>
+          <img
+            class="mainImg"
+            src="./images/cupboard.png"
+            alt="Image of Ufund Cupboard"
+          />As our final coding sprint, we had to deliver two major enhancements
+          approved by our Product Owner for Sprint 3, along with a complete good
+          looking platform. First, we migrated our data persistence layer from
+          flat local JSON files to a full PostgreSQL relational database using
+          Spring Data JPA, ensuring user accounts, funding baskets, and cupboard
+          items remained organized, secure, and scalable. In the repository you
+          might notice that there are still UFundFileRepository and
+          UserFileRepository files, those are not in use, they just showcase
+          what we were using before. Second, we engineered a community-driven
+          Proposed Needs system that allowed Helpers to submit new restoration
+          initiatives, vote on ideas they felt were most important, and let
+          Managers review, approve, or decline those proposals directly from
+          their dashboard. On the frontend, I did a full CSS overhaul that
+          transformed the early Sprint 2 wireframe into an actual modern
+          interface complete with hero imagery, interactive carousels, progress
+          bars for needs, color-coded need statuses, and custom invasive species
+          spotlights (such as Giant Hogweed, Spotted Lanternflies, Kudzu, and
+          Northern Snakehead). At the end of the sprint, we stepped up from
+          presenting solely to Mr. Thropist to delivering a full 10 to 15 minute
+          live demonstration in front of the entire class. We walked everyone
+          <img
+            class="mainImg2"
+            src="./images/proposals.png"
+            alt="Image of Manager Proposals Page"
+          />through our end-to-end user flows, new enhancements, and updated
+          design.
+        </p>
+
+        <h3>Sprint 4 (The final sprint):</h3>
+        <p>
+          With all coding locked at the end of Sprint 3, Sprint 4 shifted
+          entirely toward finalizing our technical Design Documentation, running
+          static code analysis, and delivering yet another comprehensive 10 to
+          15 minute final presentation. We updated all architectural diagrams to
+          reflect our final system including our complete Domain Model,
+          multi-layer UML Class Diagrams across controllers, services,
+          repositories, and entities. We also updated and added Sequence
+          Diagrams to map the user sign-ups, basket additions, and manager
+          proposal approvals across the Angular frontend, Spring Boot API, and
+          PostgreSQL database. And with SonarQube we checked our codebase. Now
+          while it did say a 42.5% overall code coverage metric alongside 52
+          maintainability issues and 1 security hotspot, this was entirely due
+          to keeping the original JSON based repository in order to see our
+          progress for Sprint 1 and Sprint 2. When we ran out code coverage
+          metric before Sprint 3 it was 94%. For our final showcase, we
+          contrasted our Sprint 2 wireframes against our polished Sprint 3
+          interface, highlighted UX refinements like color-coded status feedback
+          and checkout navigation, and proposed features we could add in the
+          future such as an expanded need detail pages, full ADA
+          keyboard-navigation compliance, and an expiring 24-hour manager
+          activation key system.
+          <img
+            class="mainImg"
+            src="./images/basket.png"
+            alt="Image of Basket Cupboard"
+          />And with that, our project was finally complete.
+        </p>
+        <h3>The mistakes we made:</h3>
+        <p>
+          We really struggled heavily at the start to understand the
+          multi-tiered Spring Boot backend architecture (this was the data flow
+          from the controller down through the service, interface, and
+          repository layers). Our biggest tactical mistake happened during our
+          first review with our non-technical Product Owner, "Mr. Thropist": we
+          awkwardly walked him through raw code and unit tests instead of
+          demonstrating the running local application output and business value.
+          And then for Sprint 2 we hit a steep learning curve trying to grasp
+          Angular component imports, TypeScript, and frontend routing while
+          building the MVP. Additionally, we completely failed to act on the
+          improvement plan agreed upon in our Sprint 2 retrospective; change is
+          hard under pressure, and we easily fell back onto our old, comfortable
+          habits. Then for Sprint 3 we planned our feature development around
+          immediate sprint deadlines rather than designing with the final
+          product in mind. This forced us to spend valuable time later
+          refactoring code structures that didn't scale well together. But our
+          biggest issue was the persistent time management issues. Because all
+          of our semester schedules were packed, our meeting availability was
+          only an hour on Thursdays and Fridays. This led to frequent
+          last-minute cramming and even requirement oversights where we missed
+          minor sprint requirements until 11:00 p.m. (1 hour before the Sprint
+          Transition was due).<img
+            class="mainImg2"
+            src="./images/mainpage.png"
+            alt="Image of Main Page"
+          />
+        </p>
+        <h3>What we learned:</h3>
+        <p>
+          Building B.E.S.T. u-Fund from scratch gave us actual hands-on
+          experience bridging an Angular single-page frontend with a Spring Boot
+          REST API and a PostgreSQL relational database. We learned firsthand
+          that non-technical clients and stakeholders care about user
+          experience, polished interfaces, and business value and never the
+          nerdy code explanations and unit tests. Making a
+          strengths-and-weaknesses inventory for every teammate at the start of
+          the project allowed us to assign tasks where members could truly do
+          things the best, and assigning coordination roles ensured an actual
+          shared accountability. And finally, operating as "Flora & Fauna
+          Friends" through Scrum sprints, Trello tracking, Slack standups, and
+          code reviews taught us what it takes to work in a real-world software
+          engineering group where one person's delay puts the entire team on the
+          line. Looking back on it, even if that class was really stressful, it
+          was a great learning experience.
+        </p>
+        <iframe
+          src="https://www.youtube.com/watch?v=c84FGlf8oj4"
+          title="B.E.S.T. U-Fund Website Walkthrough"
+          frameborder="0"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+            web-share;
+          "
+          allowfullscreen
+        ></iframe>
+        <p>
+          <em>Walkthrough of B.E.S.T Ufund website.</em>
+        </p>
+      </div>
+      <div id="left">
+        <img src="./images/BESTTitle.png" alt="Image of B.E.S.T Ufund" />
+        <p><strong>Title: </strong>B.E.S.T Ufund | Academic Project</p>
+        <p>
+          <strong>Authors: </strong> <em>Anonymized</em> (Team Coordinator),
+          Ricardo Charles (Configuration Coordinator),
+          <em>Anonymized</em> (Design Coordinator),
+          <em>Anonymized</em> (Requirements Coordinator),
+          <em>Anonymized</em> (Quality Assurance and Testing Coordinator)
+        </p>
+        <p>
+          <strong
+            >Link:
+            <a
+              href="https://github.com/RickyDaRick/B.E.S.T-Invasive-Species-Ufund-REUPLOAD"
+              >github.com/RickyDaRick/B.E.S.T-Invasive-Species-Ufund-REUPLOAD</a
+            ></strong
+          >
+        </p>
+        <p><em>(To see website scroll down to video)</em></p>
+        <p><strong>Languages: </strong>Java, TypeScript, SQL, HTML, CSS</p>
+        <p>
+          <strong>Frameworks: </strong>Maven Springboot, Angular, PostgreSQL
+        </p>
+        <p><strong>Date completed: </strong>December 2026</p>
+        <hr />
+        <p>
+          B.E.S.T. (Balancing Ecosystems, Saving Territories) is a
+          conservation-focused web application that connects New York non-profit
+          organizations with donors and community volunteers to combat invasive
+          species and restore local habitats.
+          <br /><br />
+          <em
+            >"Across the state, non-native plants, insects, and aquatic life
+            push out indigenous wildlife and disrupt local food chains. B.E.S.T.
+            counters this threat by funneling direct financial aid and
+            boots-on-the-ground volunteer work into regional restoration
+            projects. By pairing micro-grants for local conservation crews with
+            organized community workdays, the fund gives New Yorkers a
+            straightforward way to remove invasive populations and restore
+            native balance across the state's forests, parks, and waterways.
+            Every dollar raised stays local, funding essential field supplies
+            like hand tools, safety gear, and native saplings for replanting
+            efforts. Whether pulling knotweed along riverbanks or monitoring
+            forest canopies for destructive beetles, the team works directly
+            alongside neighborhood land trusts to turn conservation goals into
+            immediate physical results."</em
+          >
+          - About Us section on the website <br /><br />
+          Users can log in as either Managers or Helpers, where Managers oversee
+          a "Cupboard" of needs, create and approve project requirements, and
+          manage proposals, while Helpers can search through physical, monetary,
+          and volunteer needs, propose new initiatives, vote on community ideas,
+          and add items to a personal funding basket to fund local restoration
+          work. Only trusted people like N.Y State Park organizers can get
+          manager activation keys to create a manager account.
+        </p>
+      </div>
+    </div>
+    <footer>
+      <h2 id="contacts">Contact Me:</h2>
+      <ul id="links">
+        <li>
+          Email:
+          <a href="mailto:work.rcharles@gmail.com">work.rcharles@gmail.com</a>
+        </li>
+        <li>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+            >www.linkedin.com/in/ricardo-charles-0650a1393/</a
+          >
+        </li>
+        <li>
+          Academic Projects:
+          <a href="https://www.github.com/rbc1805"
+            >https://github.com/rbc1805</a
+          >
+        </li>
+        <li>
+          Personal Projects:
+          <a href="https://www.github.com/LeechLab"
+            >https://github.com/LeechLab</a
+          >
+        </li>
+        <br />
+        <li><em>This entire site was made by me.</em></li>
+      </ul>
+      <ul id="icons">
+        <li>
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/">
+            <img src="./images/LinkedInIcon.png" alt="Image of LinkedIn Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/rickydarick/">
+            <img
+              src="./images/Instagram_icon.png"
+              alt="Image of Instagram Icon"
+            />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.github.com/LeechLab">
+            <img src="./images/github_icon.png" alt="Image of Github Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="mailto:work.rcharles@gmail.com">
+            <img src="./images/gmail_icon.png" alt="Image of GMail Icon" />
+          </a>
+        </li>
+      </ul>
+      <hr />
+    </footer>
+    <div id="imageLightbox" class="lightbox">
+      <img id="lightboxImg" src="" alt="Expanded View" />
+    </div>
+  </body>
+</html>

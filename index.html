@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ricardo Charles's Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js"></script>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./images/favicon-placeholder.ico"
+    />
+  </head>
+  <body>
+    <div class="banner">
+      <nav>
+        <h2>Ricardo Charles</h2>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="aboutMe">
+      <img
+        src="./images/TackleTanksBanner.png"
+        alt="Banner Image of Tackle Tanks Game"
+      />
+      <div id="overlay">
+        <img
+          src="./images/IMG_2562.jpeg"
+          alt="Image of Ricardo Charles"
+          id="aboutMePic"
+        />
+        <h1>Ricardo Charles</h1>
+        <hr />
+        <p>
+          I’m a second-year Game Design and Development student at RIT, with a
+          minor in Software Engineering. I work on gameplay programming and
+          architectural development, spending time building systems that make
+          games feel responsive and fun to play. Recently I led a multiplayer
+          tank game in Godot and worked on gameplay systems for a team-based
+          action shooter. I use Unity, Godot, and Unreal, and I’ve collaborated
+          with remote teammates through Git and Slack while hitting regular
+          milestones. I’m looking for a game programming co-op or internship for
+          Summer 2027. <br /><br />
+          <em>Click for more about me...</em>
+        </p>
+      </div>
+    </div>
+    <div>
+      <h2 id="projects">My projects:</h2>
+      <div class="projects">
+        <div id="TackleTanks">
+          <img
+            src="./images/TackleTanks.png"
+            alt="Image of Tackle Tanks Game"
+          />
+          <h3 class="title">Tackle Tanks</h3>
+          <h4 class="role">Project Lead and Gameplay Developer</h4>
+          <h4 class="date">Jan 2022 – Present</h4>
+          <figure class="description">
+            <figcaption>
+              Tackle Tanks is a web-based multiplayer tank combat game built in
+              Godot with GDScript, focused on real-time gameplay.
+            </figcaption>
+            <ul>
+              <li>
+                Came up with the original concept and developed the full game
+                using assets provided by the designer.
+              </li>
+              <li>
+                Conceptualized on Scratch and then later built on Construct3.
+                Currently working on the full final and publish-ready game on
+                Godot.
+              </li>
+              <li>
+                Implemented RPC projectile synchronization and collision
+                prediction to keep movement and combat consistent across all
+                connected clients.
+              </li>
+              <li>
+                Configured the networking systems to maintain under 50ms latency
+                with 64+ players.
+              </li>
+            </ul>
+          </figure>
+          <p>Click for more details!</p>
+        </div>
+        <div id="AkimboAce">
+          <img src="./images/AkimboAce.png" alt="Image of Akimbo Ace" />
+          <h3 class="title">Akimbo Ace</h3>
+          <h4 class="role">Gameplay Developer</h4>
+          <h4 class="date">Jan 2026 – Apr 2026</h4>
+          <figure class="description">
+            <figcaption>
+              Akimbo Ace is an action shooter developed with a 4-person team,
+              built around a dual-arm system that lets players aim each gun
+              independently.
+            </figcaption>
+            <ul>
+              <li>
+                Set up the core gameplay architecture and collision systems,
+                including ragdoll physics that trigger when the player hits
+                objects.
+              </li>
+              <li>
+                Rebuilt parts of the arm and combat systems after feedback to
+                improve how the controls felt and how matches paced.
+              </li>
+              <li>
+                Made Separating Axis Theorem and Aligned Axis Theorems from
+                scratch in a public file in order to implement global collisions
+                easily.
+              </li>
+            </ul>
+          </figure>
+          <p>Click for more details!</p>
+        </div>
+        <div id="BEST">
+          <img
+            src="./images/Ufund.png"
+            alt="Image of Invasive Species U-Fund"
+          />
+          <h3 class="title">B.E.S.T Invasive Species U-Fund</h3>
+          <h4 class="role">Configuration Coordinator</h4>
+          <h4 class="date">Sept 2026 – Dec 2026</h4>
+          <figure class="description">
+            <figcaption>
+              B.E.S.T Invasive Species U-Fund is a web-based platform built with
+              Java/Spring and Angular that helps organizations track and
+              allocate resources for managing invasive species. Made in a
+              5-person team.
+            </figcaption>
+            <ul>
+              <li>
+                Handled version control, build configurations, and environment
+                setup for the team to keep the codebase consistent and reduce
+                integration problems.
+              </li>
+              <li>
+                Improved the build and deployment process so new sprints could
+                start faster and the team could stay on schedule for milestones.
+              </li>
+              <li>
+                Applied a total CSS overhaul in order to make the website more
+                responsive, modern and accessible.
+              </li>
+            </ul>
+          </figure>
+          <p>Click for more details!</p>
+        </div>
+        <div id="Dogfight2000">
+          <img src="./images/Dogfight2000.png" alt="Image of Dogfight2000" />
+          <h3 class="title">Dogfight 2000</h3>
+          <h4 class="role">Gameplay Developer</h4>
+          <h4 class="date">Nov 2026 – Dec 2026</h4>
+          <figure class="description">
+            <figcaption>
+              Dogfight 2000 is a high-speed, web-based parallax dogfight game
+              that uses JavaScript (PixiJS), HTML, and CSS. It was developed
+              within a compressed two-week development cycle and in my opinion
+              it turned out great!
+            </figcaption>
+            <ul>
+              <li>
+                I specifically structured the codebase using modular PixiJS
+                class hierarchies, so that it had high cohesion and low coupling
+                across game states.
+              </li>
+              <li>
+                I added immersive audio cues and sound effects that elevated the
+                atmospheric tension.
+              </li>
+              <li>
+                Programmed algorithm for the enemy's artificial intelligence to
+                manage environmental boundary collision and player tracking.
+              </li>
+            </ul>
+          </figure>
+          <p>Click for more details!</p>
+        </div>
+
+        <div id="Charybdis">
+          <img
+            src="./images/Charybdis.png"
+            alt="Image of Charybdis Anti-Cheat"
+          />
+          <h3 class="title">Charybdis Anti-Cheat</h3>
+          <h4 class="role">Security Software Engineer</h4>
+          <h4 class="date">Jun 2025 – Aug 2025</h4>
+          <figure class="description">
+            <figcaption>
+              Charybdis is an early prototype of a lightweight memory scanner
+              built in C++ that looks for signature keywords and signs of
+              unauthorized DLL injection.
+            </figcaption>
+            <ul>
+              <li>
+                This project is still in a very early stage and not
+                production-ready. I’m using it as a way to learn more about
+                cybersecurity through practical software engineering work.
+              </li>
+              <li>
+                Wrote the core heuristics and process monitoring modules to
+                detect unusual system activity.
+              </li>
+              <li>
+                Tested the detection logic with local simulations and
+                successfully flagged all injected mock payloads in controlled
+                tests.
+              </li>
+            </ul>
+          </figure>
+          <p>Click for more details!</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <h2 id="contacts">Contact Me:</h2>
+      <ul id="links">
+        <li>
+          Email:
+          <a href="mailto:work.rcharles@gmail.com">work.rcharles@gmail.com</a>
+        </li>
+        <li>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+            >www.linkedin.com/in/ricardo-charles-0650a1393/</a
+          >
+        </li>
+        <li>
+          Academic Projects:
+          <a href="https://www.github.com/rbc1805"
+            >https://github.com/rbc1805</a
+          >
+        </li>
+        <li>
+          Personal Projects:
+          <a href="https://www.github.com/LeechLab"
+            >https://github.com/LeechLab</a
+          >
+        </li>
+        <br />
+        <li><em>This entire site was made by me.</em></li>
+      </ul>
+      <ul id="icons">
+        <li>
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/">
+            <img src="./images/LinkedInIcon.png" alt="Image of LinkedIn Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/rickydarick/">
+            <img
+              src="./images/Instagram_icon.png"
+              alt="Image of Instagram Icon"
+            />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.github.com/LeechLab">
+            <img src="./images/github_icon.png" alt="Image of Github Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="mailto:work.rcharles@gmail.com">
+            <img src="./images/gmail_icon.png" alt="Image of GMail Icon" />
+          </a>
+        </li>
+      </ul>
+      <hr />
+    </footer>
+  </body>
+</html>

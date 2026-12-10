@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ricardo Charles's Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js"></script>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./images/favicon-placeholder.ico"
+    />
+  </head>
+  <body>
+    <div class="banner">
+      <nav>
+        <h2>Ricardo Charles</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="banner2">
+      <img
+        src="images/skylla-charybdis.png"
+        alt="Banner Image of The Greek Myth Charybdis"
+      />
+      <div id="overlay2"></div>
+    </div>
+    <a id="back" href="index.html#projects">Back</a>
+    <div class="body-main">
+      <div id="main">
+        <h2>Charybdis Anti-Cheat</h2>
+        <hr />
+        <h3>Inception:</h3>
+        <p>
+          Charybdis Anti-Cheat started during the summer of 2025 after a dream
+          where games were overrun with cheaters and I built a revolutionary
+          anti-cheat that outperformed professionals with an approach they
+          supposedly hadn't thought of. With no active projects on my plate and
+          free time ahead, I decided to turn that dream into a learning
+          experience. I chose the Greek sea monster Charybdis as the metaphor
+          for an anti-cheat swallowing up "pirates" and "sailors" (cheaters).
+          Fresh out of high school with virtually no background in cybersecurity
+          but some in developing software (though very little), I started by
+          researching anti-cheat concepts, avoiding kernel-level drivers, and
+          looking into common cheat behaviors like DLL injection.
+        </p>
+        <h3>Early Development:</h3>
+        <p>
+          In Java (<code>Main.java</code>), I started by querying running
+          processes via PowerShell and scanning executable paths and raw bytes
+          for suspicious filenames and memory/cheat-related strings (like
+          <code>ReadProcessMemory</code>, <code>WriteProcessMemory</code>,
+          <code>OpenProcess</code>, <code>PROCESS_VM_READ/WRITE</code>, and
+          <code>.dll</code>) to flag questionable executables for further
+          inspection. Those flagged processes were meant to be handed off to a
+          C++ component (<code>CharybdisScan.exe</code>) I was still developing
+          to look deeper at their activity, including what they were reading or
+          writing in memory and whether they were interfering with a protected
+          target process. I also added a basic tampering/update check against
+          GitHub (<code>Updater.jar</code>) and built a themed Swing interface
+          complete with custom fonts, animated GIFs, and typewriter text. It was
+          looking really good until…
+        </p>
+        <h3>The Loss:</h3>
+        <p>
+          The project came to an abrupt halt while I was building a new PC and
+          using my SSD to install Windows 11. I thought I had transferred all of
+          my important files onto a USB drive beforehand, but I completely
+          forgot to back up the Charybdis folder before wiping the drive. Aside
+          from <code>Main.java</code> preserved on GitHub, the rest of the
+          project (including my C++ work, the Swing interface, and supporting
+          files) was lost.
+        </p>
+        <h3>My mistakes:</h3>
+        <p>
+          Looking back, Charybdis was full of beginner mistakes, starting with
+          diving into anti-cheat development without real cybersecurity
+          fundamentals. I also leaned way too heavily on catching cheats by
+          suspicious filenames or obvious keywords first. This easily falls
+          apart if a cheat disguises itself under an innocent-looking name like
+          <code>chrome.exe</code> or a legitimate-sounding system tool. I have
+          to make behavioral and activity checks far more important than
+          name-matching alone. On top of that, I renamed variables, arrays, and
+          lists after Charybdis and nautical terms (such as
+          <code
+            >sails, quill, scope, tarots, syringe, boatFlag, and seaMines </code
+          >) thinking it would confuse "hackers" when in reality it wouldn’t
+          come close to stopping reverse engineering and mostly just made my own
+          code harder to read and maintain.
+        </p>
+        <h3>What I learned:</h3>
+        <p>
+          Losing almost the entire project during my Windows 11 install taught
+          me a lesson about backups that I will never forget: I now push code to
+          GitHub regularly and keep reliable backups like using a USB drive for
+          solo projects and making sure every teammate has a local copy on group
+          projects. Technically, the build also showed me why relying on
+          surface-level name checks is brittle and why clear, readable naming
+          and structured design matter far more than "security through
+          obscurity" with mythological variable names.
+        </p>
+        <h3>The Future:</h3>
+        <p>
+          Rather than treating Charybdis as a finished anti-cheat, I view it as
+          a stepping stone that showed me what I still needed to learn about
+          systems programming and security. If I ever return to a project like
+          this (or explore other security and systems tools) I would start with
+          proper research, talk things through with cybersecurity peers before
+          writing code, and focus on much cleaner architecture from the ground
+          up.
+        </p>
+      </div>
+      <div id="left">
+        <img src="./images/CharybdisTitle.png" alt="Image of Charybdis Code" />
+        <p><strong>Title: </strong>Charybdis | Personal Project</p>
+        <p><strong>Authors: </strong> Ricardo Charles (Software Developer)</p>
+        <p>
+          <strong
+            >Link:
+            <a href="https://github.com/RickyDaRick/Charybdis"
+              >github.com/RickyDaRick/Charybdis</a
+            ></strong
+          >
+        </p>
+        <p><strong>Languages: </strong>Java, C++</p>
+        <p><strong>Date started: </strong>July 2025</p>
+        <hr />
+        <p>
+          Charybdis Anti-Cheat is an experimental, user-mode anti-cheat
+          prototype built in Java during the summer of 2025 to explore process
+          inspection, cheat-behavior detection, and tampering checks without
+          using kernel-level drivers. Using a custom Swing interface and a Greek
+          nautical theme, the prototype scanned running processes and executable
+          strings for common cheat indicators and memory-access APIs (such as
+          ReadProcessMemory, WriteProcessMemory, OpenProcess,
+          PROCESS_VM_READ/WRITE, and .dll) while handing flagged processes off
+          to a planned C++ scanner (CharybdisScan.exe) and checking GitHub for
+          file integrity. Most of the project was lost during a Windows 11 SSD
+          install.
+        </p>
+      </div>
+    </div>
+    <footer>
+      <h2 id="contacts">Contact Me:</h2>
+      <ul id="links">
+        <li>
+          Email:
+          <a href="mailto:work.rcharles@gmail.com">work.rcharles@gmail.com</a>
+        </li>
+        <li>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+            >www.linkedin.com/in/ricardo-charles-0650a1393/</a
+          >
+        </li>
+        <li>
+          Academic Projects:
+          <a href="https://www.github.com/rbc1805"
+            >https://github.com/rbc1805</a
+          >
+        </li>
+        <li>
+          Personal Projects:
+          <a href="https://www.github.com/LeechLab"
+            >https://github.com/LeechLab</a
+          >
+        </li>
+        <br />
+        <li><em>This entire site was made by me.</em></li>
+      </ul>
+      <ul id="icons">
+        <li>
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/">
+            <img src="./images/LinkedInIcon.png" alt="Image of LinkedIn Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/rickydarick/">
+            <img
+              src="./images/Instagram_icon.png"
+              alt="Image of Instagram Icon"
+            />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.github.com/LeechLab">
+            <img src="./images/github_icon.png" alt="Image of Github Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="mailto:work.rcharles@gmail.com">
+            <img src="./images/gmail_icon.png" alt="Image of GMail Icon" />
+          </a>
+        </li>
+      </ul>
+      <hr />
+    </footer>
+    <div id="imageLightbox" class="lightbox">
+      <img id="lightboxImg" src="" alt="Expanded View" />
+    </div>
+  </body>
+</html>

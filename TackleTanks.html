@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ricardo Charles's Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js"></script>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./images/favicon-placeholder.ico"
+    />
+  </head>
+  <body>
+    <div class="banner">
+      <nav>
+        <h2>Ricardo Charles</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="banner2">
+      <img
+        src="images/TackleTanksBannerNapalm.png"
+        alt="Banner Image of Tackle Tanks Gameplay"
+      />
+      <div id="overlay2"></div>
+    </div>
+    <a id="back" href="index.html#projects">Back</a>
+    <div class="body-main">
+      <div id="main">
+        <h2>Tackle Tanks</h2>
+        <hr />
+        <h3>Inception:</h3>
+        <p>
+          My original spark for Tackle Tanks came in late middle school when I
+          wanted to build a large-scale, top-down team shooter; something that
+          captured the chaos of 15v15 or 50v50 battles. Working in Scratch, I
+          wanted to shy away from the standard red-versus-blue team colors, so I
+          went with the signature green and orange/brown team aesthetic that
+          immediately stuck with the game. I started by prototyping the Cannon
+          Tank and the Missile Tank, experimenting with weapon recoil and
+          implementing <code>camX</code> and <code>camY</code> coordinate
+          offsets to simulate a scrolling camera across a larger battlefield.
+          <img
+            class="mainImg"
+            src="./images/ScratchTackleTanks.png"
+            alt="Image of Scratch Tackle Tanks"
+          /><br /><br />From there, the prototype expanded into a full roster of
+          15 distinct tanks, which introduced my biggest technical hurdle at the
+          time: building autonomous AI behavior inside Scratch's constraints.
+          Using parallel lists to track the rotation, position, health, gun
+          heat, and more of every non-player unit, I programmed enemy tanks to
+          evaluate target distance and weapon temperature before engaging
+          allies. I also made allied tanks counter attack enemies, and had
+          Mechanic tanks to shadow damaged teammates for repairs. Though there
+          is an endless team deathmatch mode, I also wrapped all of those
+          logistics into a 175-level single-player campaign featuring escalating
+          objectives, from surviving ambushes and hitting targets to capturing
+          bases and escorting trains. This gave me a complete prototype that
+          earned valuable early feedback from the Scratch community.
+        </p>
+        <h3>First Build (v1.0.0):</h3>
+        <p>
+          During my freshman year of high school, a Computer Science Basics
+          Through Gaming course introduced me to Construct 3. Even with the
+          framework’s paywall, I was immediately inspired by what it could do
+          beyond Scratch's 30 FPS ceiling. Right after finishing our semester
+          group final project, I set out to remake Tackle Tanks in Construct 3,
+          importing my original Scratch sprites and bringing them to life at
+          smoother frame rates. Once I finished recreating all 15 tanks, a major
+          gameplay design flaw stood out: several classes felt overly
+          one-dimensional. Because each tank was built around a single purpose
+          (such as the Corrosive/Smoke tank only firing smoke cover or the
+          Mechanic only repairing allies) picking support-oriented tanks felt
+          like a handicap in direct combat. To make every tank feel rewarding
+          and viable, I redesigned the entire class system so each vehicle
+          featured a primary weapon, two active abilities, and a passive trait,
+          giving every role both utility and tactical depth.
+        </p>
+        <img
+          class="mainImg2"
+          src="./images/ConstructTackleTanks.png"
+          alt="Image of First Version Construct 3 Tackle Tanks"
+        />
+        <h3>Multiplayer Optimization (v1.5.1):</h3>
+        <p>
+          Taking the game online for v1.5.1 meant learning how to build a
+          host-authoritative peer-to-peer (P2P) multiplayer system powered by
+          WebRTC DataChannels, ensuring that both human players and
+          server-controlled bots stayed synchronized across every connected
+          client. However, scaling that simulation exposed a massive
+          optimization bottleneck: I was calculating manual physics and
+          collision checks for every tank against every active projectile and
+          static map object on the field. Looking back, I failed miserably on
+          that first optimization pass. Calculating every physics interaction
+          manually was far too CPU-intensive when I should have leaned on
+          Construct 3's built-in object families and spatial behaviors. On top
+          of that, I hardcoded an overly tight delta-time cap that caused timing
+          bugs whenever a host or peer ran the game above 270 FPS. Even with
+          frame drops under heavy load, shipping v1.5.1 as a playable, published
+          online game was a proud milestone that taught me firsthand how
+          framework architecture makes or breaks multiplayer performance.
+        </p>
+        <h3>Graphics overhaul (v2.0.0):</h3>
+        <p>
+          After stepping away for half a year to focus on other projects, my
+          brother Fernando (who is such an artistic person with a keen eye for
+          design and asset production) suggested rebuilding the game to look and
+          feel closer to a professional release. Together, we rebuilt the entire
+          project from the ground up. Fernando overhauled every spritesheet and
+          visual effect, while I re-coded the core gameplay loop, rebalanced the
+          tank abilities to make the experience far more welcoming to newcomers.
+          We wrote a comprehensive in-game guide covering every tank, map, and
+          server setting.
+          <img
+            class="mainImg"
+            src="./images/TackleTanksBannerNapalm1.png"
+            alt="Image of Second Version Construct 3 Tackle Tanks"
+          />On the web side, Fernando built the front-end portal that bridged
+          players into live matches, passing localStorage payloads into the game
+          client to initialize player skins and transmit host match
+          configurations seamlessly. I removed the broken delta-time caps from
+          v1.5.1 so multiplayer synchronization ran reliably but for the CPU
+          collision optimization, I failed yet again. I still hit severe
+          frame-rate drops when object and collision counts spiked in our new
+          cooperative Zombies mode. Yet, we continued onward and officially
+          launched the game on our own custom domain
+          <code>tackletanks.io</code>. Even though our early advertising
+          experiments barely brought in outside traffic, playing live matches
+          with friends and watching them genuinely have fun with something we
+          built made every setback worth it.
+        </p>
+        <h3>Framework Switch (v3.0.0):</h3>
+        <p>
+          In June 2026, after putting it off because I was burned out from
+          picking up Construct 3, HTML/CSS/JS, and MonoGame back-to-back,
+          Fernando finally convinced me to learn Godot. Once I got past that
+          initial hesitation, we set out to build the final, definitive version
+          of Tackle Tanks. Moving into Godot 2D immediately solved the
+          engine-level bottlenecks that plagued our earlier builds: relying on
+          Godot's native <code>CharacterBody2D</code> and
+          <code>Area2D</code> collision nodes drastically cut down CPU and GPU
+          overhead, multiplayer networking became far cleaner through our more
+          flexible coded RPCs, and custom <code>GDShaders</code> elevated the
+          visual effects far beyond what we could achieve before. Visually, the
+          game is already looking great, and the core tank roster is nearly
+          finished (only the Napalm and Railgun abilities remain to be wrapped
+          up).
+          <img
+            class="mainImg2"
+            src="./images/napalm2.png"
+            alt="Image of Godot2D Tackle Tanks"
+          />From there, my remaining development work shifts to upgrading the
+          bot intelligence, hooking up the web portal to the game client, and
+          building out the match-loop systems: round timers, the Tackle Leader
+          tracker, game-mode objectives for Team Deathmatch and Capture the
+          Bases, post-match win screens, and the Tab scoreboard and exit flows.
+        </p>
+        <h3>The Future:</h3>
+        <p>
+          We are targeting late April or May 2027 to ship the completed v3.0.0
+          release, balancing development alongside my college coursework and the
+          co-op and internship application cycle. More importantly, I am
+          refusing to rush performance this time around. When we stress-test the
+          build with 100 active bots, any frame-rate drop is a signal to find
+          the bottleneck and refactor the underlying systems to optimize it
+          until everything runs smoothly, even if that means pushing back our
+          target date. Once v3.0.0 crosses that finish line, Tackle Tanks will
+          stand as the complete; a realization of an idea I started in middle
+          school. And I will finally be free to tackle new 3D and software
+          engineering projects.
+        </p>
+        <h3>What I learned:</h3>
+        <p>
+          Building and rebuilding Tackle Tanks across four major iterations
+          taught me far more than any single class project ever could. Starting
+          in Scratch during the inception phase, I learned how to break down
+          complex decisions into conditional logic so that enemy and allied bots
+          could react dynamically to distance, damage, and weapon heat. Moving
+          into Construct 3 for v1.0.0 through v2.0.0 taught me what actually
+          makes a game fun and approachable. From giving every class two active
+          abilities and a passive trait so no role felt underpowered, to
+          collaborating with my brother Fernando to pair cohesive art and web
+          portals with smooth gameplay, I learned key values in what makes a
+          game fun. Most importantly, those early builds taught me the hard way
+          why engine architecture matters: manually calculating collisions for
+          hundreds of projectiles and objects tanked frame rates, while
+          hardcoding tight delta-time caps caused timing bugs on high refresh
+          rates. Rebuilding v3.0.0 in Godot 2D turned those painful lessons into
+          practical engineering instincts. I learned how to pick up a new
+          framework quickly, leverage native physics nodes (<code
+            >CharacterBody2D</code
+          >
+          and <code>Area2D</code>) and <code>GDShaders</code> to keep CPU and
+          GPU overhead low, and implement clean RPC multiplayer, bringing me one
+          step closer to mastering full server-side networking architecture.
+          <br /><br />
+          This entire journey is truly the one that taught me the most as a game
+          developer so far.
+        </p>
+      </div>
+      <div id="left">
+        <img src="./images/napalm.png" alt="Image of Tackle Tanks Title" />
+        <p><strong>Title: </strong>Tackle Tanks | Personal Project</p>
+        <p>
+          <strong>Authors: </strong>Ricardo Charles (Project Lead, Game
+          Developer), Fernando Charles (Lead Designer, UI/UX Developer)
+        </p>
+        <p>
+          <strong>Link(s): </strong>
+        </p>
+        <ul>
+          <li>
+            <a href="https://leechlab.github.io/Old-Tackle-Tanks/"
+              >https://leechlab.github.io/Old-Tackle-Tanks/</a
+            >
+            <p>(v2.0.0)</p>
+          </li>
+          <li>
+            <a
+              href="https://www.construct.net/en/free-online-games/tackle-tanks-43327/play"
+              >https://www.construct.net/en/free-online-games/tackle-tanks-43327/play</a
+            >
+            <p>(v1.5.1)</p>
+          </li>
+          <li>
+            <a href="https://turbowarp.org/553792334?interpolate"
+              >https://turbowarp.org/553792334?interpolate</a
+            >
+            <p>(Inception)</p>
+          </li>
+        </ul>
+        <p><strong>Languages: </strong>GDScript, GDShader, JavaScript</p>
+        <p>
+          <strong>Frameworks: </strong>Godot 4.7 (Previously made on Construct3)
+        </p>
+        <p>
+          <strong>Date completed: </strong>Current version (v3.0.0) not
+          finished. Earlier publications: Jan 2024 (v2.0.0), Nov 2022 (v1.5.1,
+          v1.0.0), Dec 2021 (Inception)
+        </p>
+        <hr />
+        <p>
+          <strong>Tackle Tanks</strong> is an online multiplayer, top-down
+          arcade tank combat game where players choose from a diverse roster of
+          15 specialized tanks (ranging from heavy artillery and assault units
+          to stealthy snipers, medics, and scouts). Each tank is equipped with
+          unique main weaponry, a passive trait, and two tactical abilities.
+          Players battle across interactive environments like Grasslands,
+          Shipyard, and Desert in competitive modes such as Team Deathmatch,
+          Capture the Bases, and free-for-all Mini Arena, or team up in a
+          cooperative wave-based Zombies survival mode. Alongside customizable
+          match hosting and deep gameplay settings, players earn Scraps based on
+          their performance and objectives completed to unlock custom skins in
+          the shop.
+        </p>
+      </div>
+    </div>
+    <footer>
+      <h2 id="contacts">Contact Me:</h2>
+      <ul id="links">
+        <li>
+          Email:
+          <a href="mailto:work.rcharles@gmail.com">work.rcharles@gmail.com</a>
+        </li>
+        <li>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+            >www.linkedin.com/in/ricardo-charles-0650a1393/</a
+          >
+        </li>
+        <li>
+          Academic Projects:
+          <a href="https://www.github.com/rbc1805"
+            >https://github.com/rbc1805</a
+          >
+        </li>
+        <li>
+          Personal Projects:
+          <a href="https://www.github.com/LeechLab"
+            >https://github.com/LeechLab</a
+          >
+        </li>
+        <br />
+        <li><em>This entire site was made by me.</em></li>
+      </ul>
+      <ul id="icons">
+        <li>
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/">
+            <img src="./images/LinkedInIcon.png" alt="Image of LinkedIn Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/rickydarick/">
+            <img
+              src="./images/Instagram_icon.png"
+              alt="Image of Instagram Icon"
+            />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.github.com/LeechLab">
+            <img src="./images/github_icon.png" alt="Image of Github Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="mailto:work.rcharles@gmail.com">
+            <img src="./images/gmail_icon.png" alt="Image of GMail Icon" />
+          </a>
+        </li>
+      </ul>
+      <hr />
+    </footer>
+    <div id="imageLightbox" class="lightbox">
+      <img id="lightboxImg" src="" alt="Expanded View" />
+    </div>
+  </body>
+</html>

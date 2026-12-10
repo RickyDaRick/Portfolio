@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ricardo Charles's Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js"></script>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="./images/favicon-placeholder.ico"
+    />
+  </head>
+  <body>
+    <div class="banner">
+      <nav>
+        <h2>Ricardo Charles</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+              >LinkedIn</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="banner2">
+      <img
+        src="images/AkimboAceBanner.png"
+        alt="Banner Image of Akimbo Ace Gameplay"
+      />
+      <div id="overlay2"></div>
+    </div>
+    <a id="back" href="index.html#projects">Back</a>
+    <div class="body-main">
+      <div id="main">
+        <h2>Akimbo Ace</h2>
+        <hr />
+        <h3>Inception:</h3>
+        <p>
+          Akimbo Ace began as our semester-long team project for Game Design and
+          Algorithmic Problem Solving II (IGME 106) at RIT, where we were tasked
+          with building a complete game from the ground up in C# and MonoGame.
+          The main theme of the year was "Do-It-Yourself" while adding a save
+          and load file system in some way. At first, our four-person team
+          struggled to settle on a concept that fit the prompt while being fun
+          to play. The breakthrough came when Fernando pitched a twist on
+          classic tactical hostage scenarios: instead of waiting outside on the
+          perimeter while the rest of the police force sets up, you play as a
+          lone operator who breaches the building to handle the crisis solo:
+          doing it themself. <br /><br />Before writing gameplay code, we mapped
+          out our core architecture, listing the classes and singletons we would
+          need, such as <code>GameManager</code>, <code>LevelEditor</code>, and
+          <code>Utilities</code>, and divided responsibilities around each
+          teammate's strengths. Fernando stepped up as Project Lead to handle
+          UI/UX and the level editor framework, our Lead Designer took charge of
+          asset production, our Level Designer covered stage layouts, audio
+          integration, and supporting systems, and I volunteered to engineer the
+          core gameplay physics, dual-wielding mechanics, and underlying
+          algorithms.
+        </p>
+        <h3>Early Development:</h3>
+        <p>
+          I kicked off our development by researching and then implementing
+          foundational math and utilities in <code>ExtendedLibrary.cs</code>.
+          This included the Separating Axis Theorem (SAT) and Axis-Aligned
+          Rectangle Theorem to power our custom <code>CircleF</code> and
+          <code>RectangleF</code> collision structures. With rect-to-rect,
+          circle-to-rect, and circle-to-circle collision checks sorted, Fernando
+          established the core lerp functions and built the initial Main Menu.
+          Meanwhile, our Lead Designer and Level Designer produced the asset
+          pipeline and implemented the <code>GameManager</code> singleton to
+          manage game states like the menu, options, active gameplay, and level
+          editor. <br /><br />Once our Lead Designer provided environment assets
+          like tables, flooring, walls, and potted plants, I programmed the
+          player movement and dual-wielding weapon mechanics, allowing players
+          to independently angle their firearms using <code>Q/E</code> or the
+          scroll wheel. While the rest of the team tackled the massive
+          undertaking of building the level editor, I was tasked with
+          engineering the enemy intelligence.
+        </p>
+        <code>
+          <pre>
+public override void Update()
+        {
+            if (Health <= 0.0f) return;
+            tick += AkimboAce._delta;
+            DistanceToPlayer = Vector2.Distance(AkimboAce.Game.PlayerPosition, position - center);
+            if (PlayerDetected && State != EnemyState.Fight)
+            {
+                State = EnemyState.Fight;
+                AkimboAce.Game.CreateParticle("exclaim", false, false, Position, 0);
+            }
+            switch (State)
+            {
+                case EnemyState.Idle:
+                    velocity = Lerp(velocity, Vector2.Zero, AkimboAce._delta * 7);
+                    if (rng.Next(250) == 50) RandomizeAngle();
+                    if (rng.Next(1500) == 50) State = EnemyState.Walk;
+                    if (rng.Next(1000) == 50)
+                    {
+                        float temp = direction;
+                        RandomizeAngle();
+                        setRandom = direction;
+                        direction = temp;
+                        State = EnemyState.IdleSearch;
+                    }
+                    break;
+                //FIX: Make it so PlayerLastSeen is not overlapping any static objects.
+                case EnemyState.Confused:
+                    velocity = Lerp(velocity, Vector2.Zero, AkimboAce._delta * 7);
+                    if (rng.Next(50) == 10) RandomizeAngle();
+                    if (rng.Next(500) == 10 || AkimboAce.Game.GameStatus != "none") State = EnemyState.Idle;
+                    if (rng.Next(50) == 10)
+                    {
+                        PlayerLastSeen = Position + new Vector2(MathF.Cos(rotation), -MathF.Sin(rotation)) * rng.Next(300);
+                        State = EnemyState.Search;
+                        SetSearch();
+                        originalVelocity = Vector2.Zero;
+                    }
+                    if (rng.Next(1500) == 50) State = EnemyState.Walk;
+                    if (rng.Next(1000) == 50)
+                    {
+                        float temp = direction;
+                        RandomizeAngle();
+                        setRandom = direction;
+                        direction = temp;
+                        State = EnemyState.IdleSearch;
+                    }
+                    break;
+                case EnemyState.Walk:
+                    Vector2 unit = new Vector2(MathF.Sin(rotation), -MathF.Cos(rotation));
+                    unit.Normalize();
+                    velocity = Lerp(velocity, unit, AkimboAce._delta * 7);
+                    if (rng.Next(250) == 50) State = EnemyState.Idle;
+                    if (AboutToCollide() && rng.Next(10) == 5) RandomizeAngle();
+                    if (rng.Next(1000) == 50)
+                    {
+                        float temp = direction;
+                        RandomizeAngle();
+                        setRandom = direction;
+                        direction = temp;
+                        State = EnemyState.IdleSearch;
+                    }
+                    break;
+                case EnemyState.Search:
+                    if (AkimboAce.Game.GameStatus != "none")
+                    {
+                        State = EnemyState.Idle;
+                        break;
+                    }
+                    if (!usingDetour) currentTarget = PlayerLastSeen;
+                    Vector2 toTarget = currentTarget - Position;
+                    float dist = toTarget.Length();
+                    if (dist > 0) toTarget /= dist;
+                    stuckTimer += AkimboAce._delta;
+                    lastDistanceToTarget = dist;
+                    if (stuckTimer > 1f)
+                    {
+                        State = EnemyState.Confused;
+                        break;
+                    }
+                    if (usingDetour && Vector2.Distance(Position, currentTarget) < 50f)
+                    {
+                        usingDetour = false;
+                        currentTarget = PlayerLastSeen;
+                    }
+                    Vector2 desired = toTarget;
+                    if (AboutToCollide()) {
+                        Vector2 avoid = Vector2.Zero;
+                        if (RightDetected) avoid += new Vector2(-1, 0);
+                        if (LeftDetected) avoid += new Vector2(1, 0);
+                        if (TopDetected) avoid += new Vector2(0, 1);
+                        if (BottomDetected) avoid += new Vector2(0, -1);
+                        desired = toTarget + avoid * 1.5f;
+                        if (desired == Vector2.Zero)
+                        {
+                            if (!LeftDetected) desired = new Vector2(-1, 0);
+                            else if (!RightDetected) desired = new Vector2(1, 0);
+                            else if (!TopDetected) desired = new Vector2(0, -1);
+                            else if (!BottomDetected) desired = new Vector2(0, 1);
+                            else desired = new Vector2(1, 0);
+                        }
+                    }
+                    desired.Normalize();
+                    velocity = Lerp(velocity, desired * 6, AkimboAce._delta * 7);
+                    direction = MathF.Atan2(toTarget.Y, toTarget.X) + MathF.PI / 2;
+                    if (!usingDetour && Vector2.Distance(Position, PlayerLastSeen) < 25)
+                    {
+                        State = EnemyState.Confused;
+                        AkimboAce.Game.CreateParticle("question", false, false, Position, 0);
+                    }
+                    break;
+                case EnemyState.Fight:
+                    if (AkimboAce.Game.GameStatus != "none") break;
+                    PlayerLastSeen = AkimboAce.Game.PlayerPosition;
+                    if (AkimboAce.Game.GameStatus != "none") State = EnemyState.Idle;
+                    rateOfFire -= AkimboAce._delta;
+                    if(rateOfFire < 0)
+                    {
+                        AkimboAce.Game.CreateBullet(GetHashCode(), false, GunTip, trueArmAngle + ((rng.Next(100) / 100f) * 0.35f) - 0.175f, false);
+                        rateOfFire = 0.06f;
+                        if (rng.Next(50) == 25) rateOfFire = 1.50f;
+                    }
+                    direction = MathF.Atan2(AkimboAce.Game.PlayerPosition.Y - GunTip.Y, AkimboAce.Game.PlayerPosition.X - GunTip.X) + MathF.PI / 2;
+                    if (DistanceToPlayer > 400)
+                    {
+                        unit = new Vector2(MathF.Sin(rotation), -MathF.Cos(rotation));
+                        unit.Normalize();
+                        originalVelocity = unit * 6;
+                       
+                    }
+                    else
+                    {
+                        if (rng.Next(50) == 25 || AboutToCollide()) RandomizeVelocity();
+                        if(DistanceToPlayer < 200) direction = MathF.Atan2(AkimboAce.Game.PlayerPosition.Y - position.Y, AkimboAce.Game.PlayerPosition.X - position.X) + MathF.PI / 2;
+                    }
+                    velocity = Lerp(velocity, originalVelocity, AkimboAce._delta * 7);
+                    if (!PlayerDetected)
+                    {
+                        originalVelocity = Vector2.Zero;
+                        State = EnemyState.Search;
+                        SetSearch();
+                        AkimboAce.Game.CreateParticle("question", false, false, Position, 0);
+                    }
+                    break;
+                case EnemyState.IdleSearch:
+                    if (rng.Next(1000) == 50) State = EnemyState.Idle;
+                    if (rng.Next(1500) == 50) State = EnemyState.Walk;
+                    velocity = Lerp(velocity, Vector2.Zero, AkimboAce._delta * 7);
+                    direction = RadialLerp(direction, setRandom, AkimboAce._delta * 0.2f);
+                    break;
+            }
+            rotation = RadialLerp(rotation, direction, 4 * AkimboAce._delta);
+            if(State == EnemyState.Walk) trueArmAngle = RadialLerp(trueArmAngle, direction + MathF.Sin(5 * tick) / 6, 10 * AkimboAce._delta);
+            else if (State == EnemyState.Search) trueArmAngle = RadialLerp(trueArmAngle, direction + MathF.Sin(10 * tick) / 3, 10 * AkimboAce._delta);
+            else trueArmAngle = RadialLerp(trueArmAngle, direction, 10 * AkimboAce._delta);
+            trueArmAngle = Math.Clamp(trueArmAngle, rotation - MathF.PI / 8, rotation + MathF.PI / 8);
+            GunTip = (positionSmoothed - center - Rotate(armOffset + new Vector2(-90.0f * scale.X, 0.0f), trueArmAngle)) + new Vector2(MathF.Sin(trueArmAngle), -MathF.Cos(trueArmAngle)) * 120;
+            position += velocity * AkimboAce._delta * 60;
+            position += new Vector2(CollisionForce.X, CollisionForce.Y);
+            positionSmoothed = Lerp(positionSmoothed, position, 17 * AkimboAce._delta);
+            Rotation = trueArmAngle;
+            Flash = Lerp(Flash, 0, AkimboAce._delta * 10);
+        }
+</pre
+          >
+        </code>
+        <p>
+          As shown in the snippet of the <code>Enemy</code> class above, I
+          structured the AI around a robust finite state machine (<code
+            >Fight, Idle, Pace, Search, Confused, Walk, Guard</code
+          >, etc.) utilizing directional raycasting/detection boxes (<code
+            >TopDetected, LeftDetected, RightDetected, BottomDetected</code
+          >) and smoothing vectors. When an enemy spots the player, they
+          transition immediately into <code>Fight</code> mode, triggering a
+          visual surprise particle and opening fire with dynamic recoil and
+          rate-of-fire scaling, or switch to <code>Search</code> and
+          <code>Confused</code> states to hunt down the player's last known
+          position if line of sight is broken.
+        </p>
+        <h3>First Play-Test:</h3>
+        <p>
+          At the halfway point of the semester, we held our first class play
+          test: half of our team took notes while the other half rotated around
+          the room to critique other projects. While our classmates praised
+          Akimbo Ace for having the best visual presentation in the room, the
+          feedback highlighted critical design flaws. Most players completely
+          missed that they could independently angle their firearms using
+          <code>Q/E</code> or the scroll wheel, simply running through the
+          levels pointing straight ahead. Furthermore, our 30 to 40 second
+          timers proved way too forgiving, and our enemies were way too
+          aggressive and the state machine logic was too unpredictable and
+          difficult for players to manage.
+        </p>
+        <h3>The Change:</h3>
+        <p>
+          So during our post-playtest team meeting, we faced a major fork in the
+          road. We had two distinct paths for the game: lean hard into a
+          puzzle-heavy design where players had to master independent gun angles
+          and mirror ricochets to solve complex rooms, or pivot toward a
+          fast-paced, high-adrenaline action game where independent aiming is an
+          optional tactical tool and timers are short and punishing. And after
+          much debate, we finally chose the action-packed route and immediately
+          got to work. <br /><br />To balance the gameplay, I shortened enemy
+          line-of-sight detection and slowed down their reaction times so
+          encounters felt fair, changed the damage model so players had three
+          bullet health and enemies had six bullet health to eliminate instead
+          of the player being one shot. I also added question-mark confusion
+          particles when enemies lost track of the player. Meanwhile, while our
+          level design and asset production teammates continued making the
+          custom level editor and developing the file system, Fernando
+          accelerated player and movement speeds, introduced a cool timer UI
+          element, and then added a nice slow motion camera effect that dropped
+          the delta time whenever a player or hostage died in combat.
+        </p>
+        <h3>The Final Product:</h3>
+        <p>
+          With the final semester deadline approaching, we brought everything
+          together into a cohesive, multi-stage campaign spanning three distinct
+          environments: an office training facility, an active bank robbery, and
+          a casino. The local file-system level editor turned out great! Players
+          could intuitively place walls, props, enemies, and hostages, export
+          their custom stages directly as JSON files into their
+          <code>Documents</code> folder, and load them back into the game (with
+          clean fallback messaging if no custom levels had been saved yet). The
+          players don’t even need to choose the file to load, it automatically
+          checks for the file in that specific directory. Beyond giving players
+          a creative sandbox, that editor became our primary production tool.
+          Using our own level editor, we built the actual official campaign
+          levels, making an escalating narrative progression where every room
+          grew more difficult than the last.
+        </p>
+        <iframe
+          src="https://www.youtube.com/watch?v=mQ_pSY2YX-Q"
+          title="Akimbo Ace Gameplay Demo"
+          frameborder="0"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+            web-share;
+          "
+          allowfullscreen
+        ></iframe>
+        <p><em>Ignore the fps jitters; my screen recorder was laggy.</em></p>
+        <h3>What we learned:</h3>
+        <p>
+          Building Akimbo Ace from that one phrase prompt into a finished
+          MonoGame/C# project taught us lessons that we will definitely use for
+          projects beyond. While splitting up tasks at the start got our
+          foundation built quickly, solving complex integration bugs (like
+          linking the level editor to the local JSON file system and tuning
+          enemy pathing around placed props) required genuine collective
+          problem-solving rather than dividing and conquering.<br /><br />We
+          also learned from our midterm playtest. It proved that players
+          approach games from wildly different angles than from how developers
+          envision it. The mechanics which we assumed would be front and center
+          (like independently angling each firearm) were completely overlooked
+          until we reshaped our pacing, timers, and visual cues around how
+          players actually moved and reacted. Tuning a fast-paced action game
+          meant balancing challenge with readability. We adapted with key
+          adjustments like increasing health, decreasing enemies view radius,
+          confusion particles, and slow-motion camera feedback which transformed
+          the initial frustrating difficulty into fun challenges.<br /><br />I
+          also learned core geometry lessons. Implementing the Separating Axis
+          Theorem (SAT) and Axis-Aligned Rectangle collision geometry from
+          scratch, alongside the clean singleton state management and
+          finite-state AI, gave me mathematical and architectural lessons that I
+          will carry into every engine I use in the future.
+        </p>
+      </div>
+      <div id="left">
+        <img
+          src="./images/AkimboAceTitle.png"
+          alt="Image of Akimbo Ace Title"
+        />
+        <p><strong>Title: </strong>Akimbo Ace | Academic Project</p>
+        <p>
+          <strong>Authors: </strong> Fernando Charles (Project Lead, UI/UX
+          Developer), Ricardo Charles (Game Developer),
+          <em>Anonymized</em> (Lead Designer, Asset Producer),
+          <em>Anonymized</em> (Level Designer)
+        </p>
+        <p>
+          <strong
+            >Download:
+            <a href="https://github.com/RickyDaRick/Akimbo-Ace-Reupload"
+              >github.com/RickyDaRick/Akimbo-Ace-Reupload</a
+            ></strong
+          >
+        </p>
+        <p><em>(To see gameplay scroll down to video)</em></p>
+        <p><strong>Languages: </strong>C#, JSON</p>
+        <p><strong>Frameworks: </strong>MonoGame</p>
+        <p><strong>Date completed: </strong>April 2026</p>
+        <hr />
+        <p>
+          <strong>Akimbo Ace</strong> is a fast-paced, top-down action-puzzle
+          prototype where players control a dual-wielding operator in a
+          high-stakes scenario. Using WASD or arrow keys to maneuver and Q/E or
+          the scroll wheel to angle each firearm, players must solve tactical
+          room-clearing puzzles to eliminate targets while keeping hostages safe
+          within a strict 5 to 15 second timer across distinct bank, casino, and
+          office maps. Beyond the core levels, the prototype includes a built-in
+          level editor that allows players to design, save, and load custom
+          stages directly through their local file system.
+        </p>
+      </div>
+    </div>
+    <footer>
+      <h2 id="contacts">Contact Me:</h2>
+      <ul id="links">
+        <li>
+          Email:
+          <a href="mailto:work.rcharles@gmail.com">work.rcharles@gmail.com</a>
+        </li>
+        <li>
+          LinkedIn:
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/"
+            >www.linkedin.com/in/ricardo-charles-0650a1393/</a
+          >
+        </li>
+        <li>
+          Academic Projects:
+          <a href="https://www.github.com/rbc1805"
+            >https://github.com/rbc1805</a
+          >
+        </li>
+        <li>
+          Personal Projects:
+          <a href="https://www.github.com/LeechLab"
+            >https://github.com/LeechLab</a
+          >
+        </li>
+        <br />
+        <li><em>This entire site was made by me.</em></li>
+      </ul>
+      <ul id="icons">
+        <li>
+          <a href="https://www.linkedin.com/in/ricardo-charles-0650a1393/">
+            <img src="./images/LinkedInIcon.png" alt="Image of LinkedIn Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/rickydarick/">
+            <img
+              src="./images/Instagram_icon.png"
+              alt="Image of Instagram Icon"
+            />
+          </a>
+        </li>
+        <li>
+          <a href="https://www.github.com/LeechLab">
+            <img src="./images/github_icon.png" alt="Image of Github Icon" />
+          </a>
+        </li>
+        <li>
+          <a href="mailto:work.rcharles@gmail.com">
+            <img src="./images/gmail_icon.png" alt="Image of GMail Icon" />
+          </a>
+        </li>
+      </ul>
+      <hr />
+    </footer>
+    <div id="imageLightbox" class="lightbox">
+      <img id="lightboxImg" src="" alt="Expanded View" />
+    </div>
+  </body>
+</html>
