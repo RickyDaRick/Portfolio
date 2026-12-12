@@ -30,294 +30,165 @@
     </div>
     <div class="banner2">
       <img
-        src="images/AkimboAceBanner.png"
-        alt="Banner Image of Akimbo Ace Gameplay"
+        src="images/Dogfight2000Banner (2).png"
+        alt="Banner Image of Dogfight 2000 Gameplay"
       />
       <div id="overlay2"></div>
     </div>
     <a id="back" href="index.html#projects">Back</a>
     <div class="body-main">
       <div id="main">
-        <h2>Akimbo Ace</h2>
+        <h2>Dogfight 2000</h2>
         <hr />
         <h3>Inception:</h3>
         <p>
-          Akimbo Ace began as our semester-long team project for Game Design and
-          Algorithmic Problem Solving II (IGME 106) at RIT, where we were tasked
-          with building a complete game from the ground up in C# and MonoGame.
-          The main theme of the year was "Do-It-Yourself" while adding a save
-          and load file system in some way. At first, our four-person team
-          struggled to settle on a concept that fit the prompt while being fun
-          to play. The breakthrough came when Fernando pitched a twist on
-          classic tactical hostage scenarios: instead of waiting outside on the
-          perimeter while the rest of the police force sets up, you play as a
-          lone operator who breaches the building to handle the crisis solo:
-          doing it themself. <br /><br />Before writing gameplay code, we mapped
-          out our core architecture, listing the classes and singletons we would
-          need, such as <code>GameManager</code>, <code>LevelEditor</code>, and
-          <code>Utilities</code>, and divided responsibilities around each
-          teammate's strengths. Fernando stepped up as Project Lead to handle
-          UI/UX and the level editor framework, our Lead Designer took charge of
-          asset production, our Level Designer covered stage layouts, audio
-          integration, and supporting systems, and I volunteered to engineer the
-          core gameplay physics, dual-wielding mechanics, and underlying
-          algorithms.
+          Dogfight 2000 began as our final project for Web Tech 235 at RIT. We
+          had to build a game using a JavaScript engine and integrating
+          <code>localStorage</code>. Because the PixiJS examples and assignments
+          we saw in class were really basic, my brother Fernando and I chose
+          PixiJS specifically to push the engine further and show what it could
+          do in the right hands. The concept drew directly from an earlier
+          Scratch project I had made called Dogfight WW1. While that prototype
+          captured a side-view dogfight loop, its slower World War I aircraft
+          and error-prone scripts made it clear a faster jet remake in a real
+          engine was the way to go.<br /><br />With only two weeks on the clock,
+          thinking about scope was essential from day one. Rather than
+          overreaching into extras like a shop or deeper progression systems to
+          keep players coming back, we just focused on the survival loop
+          gameplay anchored by the localStorage high score system. Fernando
+          stepped into the role of Lead Designer and Animator to craft the
+          visual direction, sprite animations, and HUD, while I took on Gameplay
+          Developer and Audio Developer to build the flight physics, combat, and
+          sound design.
         </p>
-        <h3>Early Development:</h3>
+        <h3>The Grind:</h3>
         <p>
-          I kicked off our development by researching and then implementing
-          foundational math and utilities in <code>ExtendedLibrary.cs</code>.
-          This included the Separating Axis Theorem (SAT) and Axis-Aligned
-          Rectangle Theorem to power our custom <code>CircleF</code> and
-          <code>RectangleF</code> collision structures. With rect-to-rect,
-          circle-to-rect, and circle-to-circle collision checks sorted, Fernando
-          established the core lerp functions and built the initial Main Menu.
-          Meanwhile, our Lead Designer and Level Designer produced the asset
-          pipeline and implemented the <code>GameManager</code> singleton to
-          manage game states like the menu, options, active gameplay, and level
-          editor. <br /><br />Once our Lead Designer provided environment assets
-          like tables, flooring, walls, and potted plants, I programmed the
-          player movement and dual-wielding weapon mechanics, allowing players
-          to independently angle their firearms using <code>Q/E</code> or the
-          scroll wheel. While the rest of the team tackled the massive
-          undertaking of building the level editor, I was tasked with
-          engineering the enemy intelligence.
+          Because we only had two weeks, development meant a nonstop grind right
+          from the start.
+          <img
+            class="mainImg2"
+            src="./images/GroundLevel.png"
+            alt="Image of Dogfight2000 Gameplay Ground Level"
+          />Fernando kicked things off by creating the animated sprite frames
+          for both the player jet and enemy jet spinning, which gave me the
+          visual foundation I needed to build the flight physics. Pitching up or
+          down increased an angular acceleration value that feeds into a target
+          rotation variable, while the jet's actual sprite rotation smoothly
+          lerped toward it. At the same time, lerping the velocity vector toward
+          the jet's facing direction gave the plane the feel of weight and
+          momentum. So when a player climbs straight up it decreases the speed,
+          braking too low triggers a stall, and both stalls and direction
+          reversals tie naturally into spin animations.<br /><br />While I
+          worked on the flight model, Fernando built the multi-layered parallax
+          environment. He added clouds, trees, mountains, and ground layers
+          which gave players a clear sense of altitude and position. When I
+          attached camera variables to the jet across those parallax layers, it
+          made high-speed passes feel fast and kinetic. Once the core flight
+          feel, gunplay, and damage states (like smoke trails when damaged and
+          fire when an engine catches) were in place, we moved on to building
+          the enemy fighters and missile systems.
         </p>
-        <code>
-          <pre>
-public override void Update()
-        {
-            if (Health <= 0.0f) return;
-            tick += AkimboAce._delta;
-            DistanceToPlayer = Vector2.Distance(AkimboAce.Game.PlayerPosition, position - center);
-            if (PlayerDetected && State != EnemyState.Fight)
-            {
-                State = EnemyState.Fight;
-                AkimboAce.Game.CreateParticle("exclaim", false, false, Position, 0);
-            }
-            switch (State)
-            {
-                case EnemyState.Idle:
-                    velocity = Lerp(velocity, Vector2.Zero, AkimboAce._delta * 7);
-                    if (rng.Next(250) == 50) RandomizeAngle();
-                    if (rng.Next(1500) == 50) State = EnemyState.Walk;
-                    if (rng.Next(1000) == 50)
-                    {
-                        float temp = direction;
-                        RandomizeAngle();
-                        setRandom = direction;
-                        direction = temp;
-                        State = EnemyState.IdleSearch;
-                    }
-                    break;
-                //FIX: Make it so PlayerLastSeen is not overlapping any static objects.
-                case EnemyState.Confused:
-                    velocity = Lerp(velocity, Vector2.Zero, AkimboAce._delta * 7);
-                    if (rng.Next(50) == 10) RandomizeAngle();
-                    if (rng.Next(500) == 10 || AkimboAce.Game.GameStatus != "none") State = EnemyState.Idle;
-                    if (rng.Next(50) == 10)
-                    {
-                        PlayerLastSeen = Position + new Vector2(MathF.Cos(rotation), -MathF.Sin(rotation)) * rng.Next(300);
-                        State = EnemyState.Search;
-                        SetSearch();
-                        originalVelocity = Vector2.Zero;
-                    }
-                    if (rng.Next(1500) == 50) State = EnemyState.Walk;
-                    if (rng.Next(1000) == 50)
-                    {
-                        float temp = direction;
-                        RandomizeAngle();
-                        setRandom = direction;
-                        direction = temp;
-                        State = EnemyState.IdleSearch;
-                    }
-                    break;
-                case EnemyState.Walk:
-                    Vector2 unit = new Vector2(MathF.Sin(rotation), -MathF.Cos(rotation));
-                    unit.Normalize();
-                    velocity = Lerp(velocity, unit, AkimboAce._delta * 7);
-                    if (rng.Next(250) == 50) State = EnemyState.Idle;
-                    if (AboutToCollide() && rng.Next(10) == 5) RandomizeAngle();
-                    if (rng.Next(1000) == 50)
-                    {
-                        float temp = direction;
-                        RandomizeAngle();
-                        setRandom = direction;
-                        direction = temp;
-                        State = EnemyState.IdleSearch;
-                    }
-                    break;
-                case EnemyState.Search:
-                    if (AkimboAce.Game.GameStatus != "none")
-                    {
-                        State = EnemyState.Idle;
-                        break;
-                    }
-                    if (!usingDetour) currentTarget = PlayerLastSeen;
-                    Vector2 toTarget = currentTarget - Position;
-                    float dist = toTarget.Length();
-                    if (dist > 0) toTarget /= dist;
-                    stuckTimer += AkimboAce._delta;
-                    lastDistanceToTarget = dist;
-                    if (stuckTimer > 1f)
-                    {
-                        State = EnemyState.Confused;
-                        break;
-                    }
-                    if (usingDetour && Vector2.Distance(Position, currentTarget) < 50f)
-                    {
-                        usingDetour = false;
-                        currentTarget = PlayerLastSeen;
-                    }
-                    Vector2 desired = toTarget;
-                    if (AboutToCollide()) {
-                        Vector2 avoid = Vector2.Zero;
-                        if (RightDetected) avoid += new Vector2(-1, 0);
-                        if (LeftDetected) avoid += new Vector2(1, 0);
-                        if (TopDetected) avoid += new Vector2(0, 1);
-                        if (BottomDetected) avoid += new Vector2(0, -1);
-                        desired = toTarget + avoid * 1.5f;
-                        if (desired == Vector2.Zero)
-                        {
-                            if (!LeftDetected) desired = new Vector2(-1, 0);
-                            else if (!RightDetected) desired = new Vector2(1, 0);
-                            else if (!TopDetected) desired = new Vector2(0, -1);
-                            else if (!BottomDetected) desired = new Vector2(0, 1);
-                            else desired = new Vector2(1, 0);
-                        }
-                    }
-                    desired.Normalize();
-                    velocity = Lerp(velocity, desired * 6, AkimboAce._delta * 7);
-                    direction = MathF.Atan2(toTarget.Y, toTarget.X) + MathF.PI / 2;
-                    if (!usingDetour && Vector2.Distance(Position, PlayerLastSeen) < 25)
-                    {
-                        State = EnemyState.Confused;
-                        AkimboAce.Game.CreateParticle("question", false, false, Position, 0);
-                    }
-                    break;
-                case EnemyState.Fight:
-                    if (AkimboAce.Game.GameStatus != "none") break;
-                    PlayerLastSeen = AkimboAce.Game.PlayerPosition;
-                    if (AkimboAce.Game.GameStatus != "none") State = EnemyState.Idle;
-                    rateOfFire -= AkimboAce._delta;
-                    if(rateOfFire < 0)
-                    {
-                        AkimboAce.Game.CreateBullet(GetHashCode(), false, GunTip, trueArmAngle + ((rng.Next(100) / 100f) * 0.35f) - 0.175f, false);
-                        rateOfFire = 0.06f;
-                        if (rng.Next(50) == 25) rateOfFire = 1.50f;
-                    }
-                    direction = MathF.Atan2(AkimboAce.Game.PlayerPosition.Y - GunTip.Y, AkimboAce.Game.PlayerPosition.X - GunTip.X) + MathF.PI / 2;
-                    if (DistanceToPlayer > 400)
-                    {
-                        unit = new Vector2(MathF.Sin(rotation), -MathF.Cos(rotation));
-                        unit.Normalize();
-                        originalVelocity = unit * 6;
-                       
-                    }
-                    else
-                    {
-                        if (rng.Next(50) == 25 || AboutToCollide()) RandomizeVelocity();
-                        if(DistanceToPlayer < 200) direction = MathF.Atan2(AkimboAce.Game.PlayerPosition.Y - position.Y, AkimboAce.Game.PlayerPosition.X - position.X) + MathF.PI / 2;
-                    }
-                    velocity = Lerp(velocity, originalVelocity, AkimboAce._delta * 7);
-                    if (!PlayerDetected)
-                    {
-                        originalVelocity = Vector2.Zero;
-                        State = EnemyState.Search;
-                        SetSearch();
-                        AkimboAce.Game.CreateParticle("question", false, false, Position, 0);
-                    }
-                    break;
-                case EnemyState.IdleSearch:
-                    if (rng.Next(1000) == 50) State = EnemyState.Idle;
-                    if (rng.Next(1500) == 50) State = EnemyState.Walk;
-                    velocity = Lerp(velocity, Vector2.Zero, AkimboAce._delta * 7);
-                    direction = RadialLerp(direction, setRandom, AkimboAce._delta * 0.2f);
-                    break;
-            }
-            rotation = RadialLerp(rotation, direction, 4 * AkimboAce._delta);
-            if(State == EnemyState.Walk) trueArmAngle = RadialLerp(trueArmAngle, direction + MathF.Sin(5 * tick) / 6, 10 * AkimboAce._delta);
-            else if (State == EnemyState.Search) trueArmAngle = RadialLerp(trueArmAngle, direction + MathF.Sin(10 * tick) / 3, 10 * AkimboAce._delta);
-            else trueArmAngle = RadialLerp(trueArmAngle, direction, 10 * AkimboAce._delta);
-            trueArmAngle = Math.Clamp(trueArmAngle, rotation - MathF.PI / 8, rotation + MathF.PI / 8);
-            GunTip = (positionSmoothed - center - Rotate(armOffset + new Vector2(-90.0f * scale.X, 0.0f), trueArmAngle)) + new Vector2(MathF.Sin(trueArmAngle), -MathF.Cos(trueArmAngle)) * 120;
-            position += velocity * AkimboAce._delta * 60;
-            position += new Vector2(CollisionForce.X, CollisionForce.Y);
-            positionSmoothed = Lerp(positionSmoothed, position, 17 * AkimboAce._delta);
-            Rotation = trueArmAngle;
-            Flash = Lerp(Flash, 0, AkimboAce._delta * 10);
-        }
-</pre
-          >
-        </code>
+        <h3>Missiles and Enemy Intelligence:</h3>
         <p>
-          As shown in the snippet of the <code>Enemy</code> class above, I
-          structured the AI around a robust finite state machine (<code
-            >Fight, Idle, Pace, Search, Confused, Walk, Guard</code
-          >, etc.) utilizing directional raycasting/detection boxes (<code
-            >TopDetected, LeftDetected, RightDetected, BottomDetected</code
-          >) and smoothing vectors. When an enemy spots the player, they
-          transition immediately into <code>Fight</code> mode, triggering a
-          visual surprise particle and opening fire with dynamic recoil and
-          rate-of-fire scaling, or switch to <code>Search</code> and
-          <code>Confused</code> states to hunt down the player's last known
-          position if line of sight is broken.
+          Building the enemy fighters started by copying the player jet's setup
+          and then adjusting world-space coordinates and fire particle offsets
+          and swapping out keyboard inputs for a seven-element boolean array
+          (<code>keys</code>) so the intelligence logic could drive the plane
+          the exact same way a player would. The hardest part was writing
+          <code>setKeys</code> , a
+          <img
+            class="mainImg"
+            src="./images/DogfightClasses.png"
+            alt="Image of Dogfight2000 Classes"
+          />function that decides which "buttons" to press. I began with basic
+          terrain and altitude safety checks so enemies would steer and throttle
+          out of low dives or stalls. Then I added a chase and evading behavior
+          based on angle differences and distance to the player. When an enemy
+          is being chased, it angles away and throttles slightly below the
+          player's Mach speed; when chasing, it turns toward the player, matches
+          or slightly exceeds their speed, and opens fire or launches missiles
+          once within range. <br /><br />
+          With the enemy intelligence flying and fighting, I implemented the
+          homing missiles using target IDs (<code>targetID</code>) to track
+          either a specific enemy jet or the player. After a brief boost delay,
+          <code>targetEnemy</code> steers the missile's rotation toward its
+          target's position and adjusts its Mach speed when closing in,
+          preventing incoming missiles from snapping past the player before they
+          even have a chance to react.
+          <img
+            class="mainImg2"
+            src="./images/PlaneOnFire.png"
+            alt="Image of Dogfight2000 Player on Fire"
+          />Fernando built the lock-on HUD indicator (<code>triangulate</code>)
+          that tightens in as you hold your nose within the angle and range
+          window (within <code>15000</code> units and a
+          <code>Math.PI / 7</code> angle threshold of the closest enemy) before
+          firing. Finally, we added counterflares so both player and enemy
+          flares act as decoy coordinates (<code>playermissiletargetsX/Y</code>
+          and <code>enemymissiletargetsX/Y</code>). Whenever a flare is closer
+          to an incoming missile than its original target, the missile redirects
+          toward the flare and detonates on it instead.
         </p>
-        <h3>First Play-Test:</h3>
+        <h3>The Sound Design:</h3>
         <p>
-          At the halfway point of the semester, we held our first class play
-          test: half of our team took notes while the other half rotated around
-          the room to critique other projects. While our classmates praised
-          Akimbo Ace for having the best visual presentation in the room, the
-          feedback highlighted critical design flaws. Most players completely
-          missed that they could independently angle their firearms using
-          <code>Q/E</code> or the scroll wheel, simply running through the
-          levels pointing straight ahead. Furthermore, our 30 to 40 second
-          timers proved way too forgiving, and our enemies were way too
-          aggressive and the state machine logic was too unpredictable and
-          difficult for players to manage.
+          Then came the fun part! Adding sound with Howler.js to bring the
+          cockpit and battles to life. I gathered multiple "Betty" warning voice
+          lines (covering pull-up, terrain, stall, low air intake, overspeed,
+          over-G, engine fires, fuel alerts, and flight controls) and built a
+          warning queue (warningQueue and processAudioQueue) with priority
+          handling so alerts play cleanly instead of piling up on top of each
+          other. Alongside the warnings, I layered continuous flight audio:
+          engine rumble whose pitch/rate scales dynamically with the speed or
+          Mach of the plane, jet thrust loops when accelerating, air-brake
+          release sounds when slowing down, wind rush at high speed, sonic
+          booms, and contrail effects. Weapons and countermeasures got distinct
+          audio as well, from radar lock and missile-lock tones to a canister
+          pop when deploying flares and a roaring motor sound for active
+          missiles. To keep the mix grounded in space and altitude, sounds like
+          engines, explosions, hits, and missile flight scale their volume based
+          on distance from the camera, while G-force blackouts muffle the audio
+          mix and shift into a pulse sound.
         </p>
-        <h3>The Change:</h3>
+        <h3>What I learned:</h3>
         <p>
-          So during our post-playtest team meeting, we faced a major fork in the
-          road. We had two distinct paths for the game: lean hard into a
-          puzzle-heavy design where players had to master independent gun angles
-          and mirror ricochets to solve complex rooms, or pivot toward a
-          fast-paced, high-adrenaline action game where independent aiming is an
-          optional tactical tool and timers are short and punishing. And after
-          much debate, we finally chose the action-packed route and immediately
-          got to work. <br /><br />To balance the gameplay, I shortened enemy
-          line-of-sight detection and slowed down their reaction times so
-          encounters felt fair, changed the damage model so players had three
-          bullet health and enemies had six bullet health to eliminate instead
-          of the player being one shot. I also added question-mark confusion
-          particles when enemies lost track of the player. Meanwhile, while our
-          level design and asset production teammates continued making the
-          custom level editor and developing the file system, Fernando
-          accelerated player and movement speeds, introduced a cool timer UI
-          element, and then added a nice slow motion camera effect that dropped
-          the delta time whenever a player or hostage died in combat.
+          One of our biggest challenges was making Dogfight 2000 both fun and
+          approachable for newcomers within a tight two-week build. Ahead of our
+          class peer feedback day, I tried to smooth out the difficulty curve by
+          toning down enemy behavior. I made chasing fighters hold steady and
+          match the player's speed instead of overwhelming them. I also slowed
+          down incoming missiles to give players a fighting chance to dodge, and
+          raised the G-force tolerance so blackouts didn't trigger as easily.
+          Even with those adjustments, peer feedback made it clear the game was
+          still tough to pick up, with the biggest takeaway being that we needed
+          a proper tutorial. Watching first-time players struggle, even after I
+          thought I had made things easier, is a lesson I'm still actively
+          learning across my projects: what feels intuitive after hours of
+          building and testing isn't automatically obvious to someone seeing the
+          mechanics for the first time. Between high-speed flight physics,
+          energy/fuel management, lock-on rules, and cockpit warnings,
+          onboarding players cleanly is just as important as getting the core
+          systems working.
+          <img
+            class="mainImg"
+            src="./images/PlaneDogfight.png"
+            alt="Image of Dogfight2000 Gameplay"
+          />
         </p>
-        <h3>The Final Product:</h3>
+        <h3>The Future:</h3>
         <p>
-          With the final semester deadline approaching, we brought everything
-          together into a cohesive, multi-stage campaign spanning three distinct
-          environments: an office training facility, an active bank robbery, and
-          a casino. The local file-system level editor turned out great! Players
-          could intuitively place walls, props, enemies, and hostages, export
-          their custom stages directly as JSON files into their
-          <code>Documents</code> folder, and load them back into the game (with
-          clean fallback messaging if no custom levels had been saved yet). The
-          players don’t even need to choose the file to load, it automatically
-          checks for the file in that specific directory. Beyond giving players
-          a creative sandbox, that editor became our primary production tool.
-          Using our own level editor, we built the actual official campaign
-          levels, making an escalating narrative progression where every room
-          grew more difficult than the last.
+          If we revisit Dogfight 2000 in the future, the first priorities would
+          be expanding the enemy intelligence into a fuller system and adding
+          allied helper planes to fight alongside the player. We would also take
+          another pass at making the core loop more fun to play (building on the
+          onboarding lessons from peer feedback) and introduce a shop section
+          paired with a deeper scoring/progression loop to give players more
+          goals to chase and keep them coming back. Even if it stays a snapshot
+          of a two-week sprint, Dogfight 2000 was a strong capstone for our
+          JavaScript work in Web Tech 235.
         </p>
         <iframe
-          src="https://www.youtube.com/embed/mQ_pSY2YX-Q"
-          title="Akimbo Ace Gameplay Demo"
+          src="https://www.youtube.com/embed/honAdmIeKJM"
+          title="Dogfight2000 Gameplay Walkthrough"
           frameborder="0"
           allow="
             accelerometer;
@@ -330,68 +201,44 @@ public override void Update()
           "
           allowfullscreen
         ></iframe>
-        <p><em>Ignore the fps jitters; my screen recorder was laggy.</em></p>
-        <h3>What we learned:</h3>
-        <p>
-          Building Akimbo Ace from that one phrase prompt into a finished
-          MonoGame/C# project taught us lessons that we will definitely use for
-          projects beyond. While splitting up tasks at the start got our
-          foundation built quickly, solving complex integration bugs (like
-          linking the level editor to the local JSON file system and tuning
-          enemy pathing around placed props) required genuine collective
-          problem-solving rather than dividing and conquering.<br /><br />We
-          also learned from our midterm playtest. It proved that players
-          approach games from wildly different angles than from how developers
-          envision it. The mechanics which we assumed would be front and center
-          (like independently angling each firearm) were completely overlooked
-          until we reshaped our pacing, timers, and visual cues around how
-          players actually moved and reacted. Tuning a fast-paced action game
-          meant balancing challenge with readability. We adapted with key
-          adjustments like increasing health, decreasing enemies view radius,
-          confusion particles, and slow-motion camera feedback which transformed
-          the initial frustrating difficulty into fun challenges.<br /><br />I
-          also learned core geometry lessons. Implementing the Separating Axis
-          Theorem (SAT) and Axis-Aligned Rectangle collision geometry from
-          scratch, alongside the clean singleton state management and
-          finite-state AI, gave me mathematical and architectural lessons that I
-          will carry into every engine I use in the future.
-        </p>
+        <p><em>Dogfight2000 Gameplay Walkthrough.</em></p>
       </div>
       <div id="left">
         <img
-          src="./images/AkimboAceTitle.png"
-          alt="Image of Akimbo Ace Title"
+          src="./images/Dogfight2000Title.png"
+          alt="Image of Dogfight2000 Title"
         />
-        <p><strong>Title: </strong>Akimbo Ace | Academic Project</p>
+        <p><strong>Title: </strong>Dogfight2000 | Academic Project</p>
         <p>
-          <strong>Authors: </strong> Fernando Charles (Project Lead, UI/UX
-          Developer), Ricardo Charles (Game Developer),
-          <em>Anonymized</em> (Lead Designer, Asset Producer),
-          <em>Anonymized</em> (Level Designer)
+          <strong>Authors: </strong> Ricardo Charles (Gameplay Developer),
+          Fernando Charles (Lead Designer & Animator)
         </p>
         <p>
           <strong
-            >Download:
-            <a href="https://github.com/RickyDaRick/Akimbo-Ace-Reupload"
-              >github.com/RickyDaRick/Akimbo-Ace-Reupload</a
+            >Link:
+            <a href="https://leechlab.github.io/Dogfight2000/"
+              >leechlab.github.io/Dogfight2000/</a
             ></strong
           >
+          <p><em>(To see walkthrough scroll down to video)</em></p>
         </p>
-        <p><em>(To see gameplay scroll down to video)</em></p>
-        <p><strong>Languages: </strong>C#, JSON</p>
-        <p><strong>Frameworks: </strong>MonoGame</p>
-        <p><strong>Date completed: </strong>April 2026</p>
+        <p><strong>Languages: </strong>Javascript, HTML, CSS</p>
+        <p><strong>Frameworks: </strong>PixiJS</p>
+        <p><strong>Date finished: </strong>November 2026</p>
         <hr />
         <p>
-          <strong>Akimbo Ace</strong> is a fast-paced, top-down action-puzzle
-          prototype where players control a dual-wielding operator in a
-          high-stakes scenario. Using WASD or arrow keys to maneuver and Q/E or
-          the scroll wheel to angle each firearm, players must solve tactical
-          room-clearing puzzles to eliminate targets while keeping hostages safe
-          within a strict 5 to 15 second timer across distinct bank, casino, and
-          office maps. Beyond the core levels, the prototype includes a built-in
-          level editor that allows players to design, save, and load custom
-          stages directly through their local file system.
+          Dogfight 2000 is a single player, side scrolling parallax aerial
+          combat game where you pilot an F-22 Raptor in an endurance battle
+          against waves of enemy fighters. Using throttle, pitch/turn controls,
+          and countermeasures, fight with Mach speeds, G-force limits, altitude
+          ranges, and queued cockpit audio and visual warnings (such as pull-up,
+          terrain, stall, over-G, overspeed, engine fires, and fuel alerts).
+          Hunt enemies using lock-on missiles at range or your main gun up close
+          while managing fuel, hull and twin-engine health, and fire
+          extinguishers. Eliminating enemy fighters awards points and
+          replenishes supplies (including missiles, flares, fuel, extinguisher
+          charges, and a chance at hull/engine repairs) to push your survival
+          streak and high score as far as possible.
         </p>
       </div>
     </div>
